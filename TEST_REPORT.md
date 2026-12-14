@@ -22,3 +22,7 @@
 Node.js v22.16.0. The available Chromium browser blocked navigation to `file://` and `http://127.0.0.1` with `ERR_BLOCKED_BY_ADMINISTRATOR`. The app was therefore tested in Chromium by rendering the bundled HTML directly (`QUIZ_RENDER_ONLY=1`). The browser smoke test injected a mock local storage object and inspected the generated CSV Blob; native storage across a real page reload, actual file download and normal URL navigation remain unverified in this environment. The ordinary browser test is included for rerunning on an unrestricted local machine. No production deployment or external submission was performed.
 
 Screenshots were captured from the actual rendered app; displayed attempts and scores are synthetic or generated during testing.
+
+## Follow-up verification — GitHub Actions, 14 December 2026
+
+[Successful CI run #1](https://github.com/Soodgit/classroom-quiz-lab/actions/runs/49221379289) used Node.js 22 and Playwright Chromium. The build reproduced `index.html` without a diff. Logs show 11 tests passed, 0 failed, and the browser checks passed for all 18 questions, visual feedback, scoring, retry, analytics, filters, CSV, demo deduplication, reset and layout overflow. Native reload persistence, actual CSV download and local-only requests were also verified. The screenshot artifact was published and all five PNGs were committed to `screenshots/`. These results resolve the earlier local testing limitations. Public Pages URL reachability and organizer submission are separate from these tests.

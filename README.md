@@ -20,6 +20,14 @@ npm start
 
 Open `http://127.0.0.1:4173` in a browser. No npm packages are required. Stop the server with Ctrl+C. `npm run build` regenerates the standalone HTML from the source files.
 
+## Demo and screenshots
+
+GitHub Pages is enabled. Expected hosted app: [Classroom Quiz Lab](https://soodgit.github.io/classroom-quiz-lab/). Public URL reachability has not been independently confirmed. If unavailable, download `index.html` and open it locally.
+
+![Home](screenshots/01-home.png)
+
+[Visual feedback](screenshots/02-visual-feedback.png) · [Quiz results](screenshots/03-results.png) · [Teacher dashboard](screenshots/04-dashboard.png) · [Mobile](screenshots/05-mobile.png)
+
 ## Demo walkthrough (approximately 90 seconds)
 
 1. Open the app, leave the learner as Demo A, select Science in Action.
@@ -53,7 +61,8 @@ Open `http://127.0.0.1:4173` in a browser. No npm packages are required. Stop th
 | `server.cjs` | Minimal local static HTTP server |
 | `tests/core.test.cjs` | Automated Node.js unit tests |
 | `tests/browser_smoke.py` | Optional Chromium/Playwright end-to-end smoke checks |
-| Browser smoke test | Generates desktop and mobile screenshots locally (set `QUIZ_SCREENSHOT_DIR`) |
+| `screenshots/` | Five actual desktop and mobile screenshots captured by CI |
+| `.github/workflows/verify.yml` | Automated build, tests, browser checks and screenshot capture |
 | `TEST_REPORT.md` | Verification results and limitations |
 | `SUBMISSION_DRAFT.md` | Draft submission information, not sent |
 
@@ -76,7 +85,7 @@ The default browser test starts a temporary loopback server. In a restricted env
 QUIZ_RENDER_ONLY=1 python tests/browser_smoke.py
 ```
 
-This restricted mode does not validate native browser reload persistence or file download. See TEST_REPORT.md for the actual checks performed.
+The restricted mode does not validate native browser reload persistence or file download. However, the full GitHub Actions run on 14 December 2026 passed all 11 unit tests and native Chromium desktop/mobile tests, including browser reload persistence and actual CSV download. [Verified CI run](https://github.com/Soodgit/classroom-quiz-lab/actions/runs/49221379289). See TEST_REPORT.md for the evidence.
 
 ## Privacy, limitations and next steps
 
