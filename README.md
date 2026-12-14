@@ -22,7 +22,9 @@ Open `http://127.0.0.1:4173` in a browser. No npm packages are required. Stop th
 
 ## Demo and screenshots
 
-GitHub Pages is enabled. Expected hosted app: [Classroom Quiz Lab](https://soodgit.github.io/classroom-quiz-lab/). Public URL reachability has not been independently confirmed. If unavailable, download `index.html` and open it locally.
+[Open Classroom Quiz Lab](https://soodgit.github.io/classroom-quiz-lab/) or download `index.html` and open it locally. The hosted subject picker was verified on 14 December 2026.
+
+[Codex evidence pack](CODEX_EVIDENCE.md) · [Contributor guide](AGENTS.md)
 
 ![Home](screenshots/01-home.png)
 
@@ -72,6 +74,8 @@ GitHub Pages is enabled. Expected hosted app: [Classroom Quiz Lab](https://soodg
 npm test
 ```
 
+This runs the 11 unit tests and a rehearsal of every possible subset of missed questions in each topic. Run `npm run rehearsal` to check the 192 retry scenarios separately.
+
 Optional browser smoke checks need Python 3, Playwright and a locally installed Chromium browser. Set `CHROMIUM_PATH` to your executable if it is not `/usr/bin/chromium`:
 
 ```sh
@@ -93,4 +97,4 @@ The restricted mode does not validate native browser reload persistence or file 
 - Scores are stored on the browser/device, not a remote service. Clearing browser storage removes scores. An in-memory fallback warns when persistence is unavailable.
 - Content and visuals are curated and deterministic; the app does not call a generative AI model. It has not been officially endorsed or curriculum-certified by CBSE. Teacher review and additional grade-specific content would be needed for school-wide use.
 - A production version could add a teacher-authored question editor, multilingual content, accessibility review and a consent-aware authenticated school deployment.
-- This draft was created with ChatGPT assistance. A standalone Codex session, contest-required Codex use, official repository fork/pull request and form submission have not been verified/completed. Do not represent those as completed.
+- The original prototype used ChatGPT assistance. The [Codex evidence pack](CODEX_EVIDENCE.md) describes the subsequent scoring checks, review and automation.

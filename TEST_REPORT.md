@@ -26,3 +26,9 @@ Screenshots were captured from the actual rendered app; displayed attempts and s
 ## Follow-up verification — GitHub Actions, 14 December 2026
 
 [Successful CI run #1](https://github.com/Soodgit/classroom-quiz-lab/actions/runs/49221379289) used Node.js 22 and Playwright Chromium. The build reproduced `index.html` without a diff. Logs show 11 tests passed, 0 failed, and the browser checks passed for all 18 questions, visual feedback, scoring, retry, analytics, filters, CSV, demo deduplication, reset and layout overflow. Native reload persistence, actual CSV download and local-only requests were also verified. The screenshot artifact was published and all five PNGs were committed to `screenshots/`. These results resolve the earlier local testing limitations. Public Pages URL reachability and organizer submission are separate from these tests.
+
+## Retry rehearsal · 14 December 2026
+
+Node.js 24.24.0 and npm 11.21.3 reproduced the committed bundle. The Git blob ID was `ec309b4ed24b230bcb3f3a4d5fb306883e5e6532`. All 11 baseline tests passed. The [rehearsal](tests/rehearsal.cjs) passed 64 patterns per topic, 192 in total. This covers every subset of missed questions followed by a correct retry where applicable.
+
+A negative control using a temporary unweighted average of attempt percentages failed as expected (92% versus 86%). The published scoring function was unchanged. The Pages home screen loaded in Cloud Browser. Local Chromium was missing during this follow-up. See the GitHub Actions runs for browser testing.
