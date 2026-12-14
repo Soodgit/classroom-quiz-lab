@@ -1,0 +1,8 @@
+{
+  "name": "classroom-quiz-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline-first CBSE-aligned visual classroom quizzes",
+  "scripts": {"build": "node build.cjs", "test": "node --test tests/core.test.cjs", "start": "node server.cjs"},
+  "engines": {"node": ">=22"}
+}

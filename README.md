@@ -8,7 +8,7 @@ Teachers need more than a mark sheet: students should see why an answer is right
 
 ## Run the app
 
-**Quick start:** extract the ZIP and open `index.html` in a modern browser. The HTML bundles all styles, question content, diagrams and scripts. No installation, API key, account or internet connection is needed. Some browsers restrict `file://` local storage; for predictable persistence, use the local server below.
+**Quick start:** clone or download this repository and open `index.html` in a modern browser. The HTML bundles all styles, question content, diagrams and scripts. No installation, API key, account or internet connection is needed. Some browsers restrict `file://` local storage; for predictable persistence, use the local server below.
 
 **Recommended development setup:** Node.js 22+ and npm. From the project root:
 
@@ -53,7 +53,7 @@ Open `http://127.0.0.1:4173` in a browser. No npm packages are required. Stop th
 | `server.cjs` | Minimal local static HTTP server |
 | `tests/core.test.cjs` | Automated Node.js unit tests |
 | `tests/browser_smoke.py` | Optional Chromium/Playwright end-to-end smoke checks |
-| `screenshots/` | Actual desktop and mobile UI captures |
+| Browser smoke test | Generates desktop and mobile screenshots locally (set `QUIZ_SCREENSHOT_DIR`) |
 | `TEST_REPORT.md` | Verification results and limitations |
 | `SUBMISSION_DRAFT.md` | Draft submission information, not sent |
 
